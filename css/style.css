@@ -925,15 +925,15 @@ header {
     }
 }
 
-/* Keep the background composition from appearing overly zoomed on phones.
-   Cover crops wide images on portrait screens, so fit the image to the
-   viewport width at small sizes while preserving the desktop treatment. */
+/* Keep the background image covering the full viewport on phones as well.
+   A fixed background keeps it behind the entire page while scrolling.
+   The landscape artwork will still crop on portrait screens; showing the
+   complete scene without empty space requires a portrait-specific image. */
 @media (max-width: 600px) {
     body {
-        background-size: 100% auto;
-        background-position: center top;
+        background-size: cover;
+        background-position: center center;
         background-repeat: no-repeat;
-        background-attachment: scroll;
+        background-attachment: fixed;
     }
 }
-
